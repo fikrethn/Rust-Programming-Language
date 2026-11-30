@@ -1,0 +1,17 @@
+[workspace]
+resolver = "2"
+members = [
+    "00-getting-started",
+    "01-variables-and-data-types",
+    "02-control-flow-and-functions",
+    "03-ownership-and-memory",
+    "04-structs-and-enums",
+    "05-collections-and-strings",
+    "06-error-handling",
+    "07-generics-and-traits",
+    "08-iterators-and-closures",
+    "09-modules-cargo-and-testing",
+    "10-smart-pointers-and-concurrency",
+    "11-rust-for-ai-and-ml",
+    "12-capstone-mini-project",
+]
