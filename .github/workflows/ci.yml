@@ -28,5 +28,7 @@ jobs:
       - name: Lint all modules (clippy)
         run: cargo clippy --workspace --all-targets -- -D warnings
 
-      - name: Run all unit & doc tests
-        run: cargo test --workspace
+      - name: Run all unit, example & doc tests
+        run: |
+          cargo test --workspace --all-targets
+          cargo test --workspace --doc

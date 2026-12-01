@@ -1,16 +1,16 @@
 // ============================================================================
 // Module 11: Rust for AI & Machine Learning (Zero External Dependencies!)
-// Includes:
+// Demonstrates:
 //   1. Mini LLM Tokenizer (Encode / Decode)
-//   2. Vector Embeddings & Cosine Similarity Search (RAG Engine Core)
-//   3. Trainable Neural Perceptron (Sigmoid + Gradient Descent)
-// Run this file with: cargo run -p rust-for-ai-and-ml
+//   2. Vector Embeddings & Cosine Similarity Search (RAG Core)
+//   3. Softmax Token Sampler & Trainable Neural Perceptron
+// Run with: cargo run -p rust-for-ai-and-ml
 // ============================================================================
 
 use std::collections::HashMap;
 
 // ----------------------------------------------------------------------------
-// 1. MINI TOKENIZER (Text <-> Token IDs)
+// 1. MINI TOKENIZER (Text <-> Integer Token IDs)
 // ----------------------------------------------------------------------------
 struct MiniTokenizer {
     word_to_id: HashMap<String, u32>,
@@ -23,7 +23,7 @@ impl MiniTokenizer {
             word_to_id: HashMap::new(),
             id_to_word: Vec::new(),
         };
-        tokenizer.register("<unk>"); // ID 0 reserved for unknown words!
+        tokenizer.register("<unk>"); // ID 0 = Unknown token fallback
         for line in corpus {
             for word in line.split_whitespace() {
                 tokenizer.register(&word.to_lowercase());
@@ -60,7 +60,7 @@ impl MiniTokenizer {
 }
 
 // ----------------------------------------------------------------------------
-// 2. COSINE SIMILARITY (Vector Database / Semantic Search Core)
+// 2. COSINE SIMILARITY & SOFTMAX (Embeddings & LLM Output Probabilities)
 // ----------------------------------------------------------------------------
 fn dot_product(a: &[f32], b: &[f32]) -> f32 {
     a.iter().zip(b.iter()).map(|(x, y)| x * y).sum()
@@ -77,6 +77,14 @@ fn cosine_similarity(a: &[f32], b: &[f32]) -> f32 {
     } else {
         dot_product(a, b) / denom
     }
+}
+
+/// Numerically stable Softmax turning raw LLM logits into probabilities summing to 1.0!
+fn softmax(logits: &[f32]) -> Vec<f32> {
+    let max_val = logits.iter().copied().fold(f32::NEG_INFINITY, f32::max);
+    let exps: Vec<f32> = logits.iter().map(|&x| (x - max_val).exp()).collect();
+    let total: f32 = exps.iter().sum();
+    exps.into_iter().map(|e| e / total).collect()
 }
 
 // ----------------------------------------------------------------------------
@@ -104,16 +112,14 @@ impl Perceptron {
         Self::sigmoid(z)
     }
 
-    /// Trains the neuron using classic Gradient Descent on Binary Cross-Entropy!
     fn train(&mut self, dataset: &[([f32; 2], f32)], learning_rate: f32, epochs: usize) {
         for epoch in 1..=epochs {
             let mut total_sq_error = 0.0;
             for &(inputs, target) in dataset {
                 let pred = self.predict_prob(inputs);
-                let error = pred - target; // Derivative of BCE with Sigmoid!
+                let error = pred - target;
                 total_sq_error += error * error;
 
-                // Update weights & bias in opposite direction of gradient
                 self.weights[0] -= learning_rate * error * inputs[0];
                 self.weights[1] -= learning_rate * error * inputs[1];
                 self.bias -= learning_rate * error;
@@ -129,7 +135,7 @@ impl Perceptron {
 fn main() {
     println!("=== 🤖 Module 11: Rust for AI & Machine Learning ===\n");
 
-    // --- Demo 1: Tokenizer ---
+    // Demo 1: Tokenizer
     println!("1️⃣ Mini LLM Tokenizer:");
     let corpus = [
         "rust powers fast ai engines",
@@ -142,30 +148,38 @@ fn main() {
     println!("   Token IDs  : {token_ids:?}  (0 = <unk>)");
     println!("   Decoded    : \"{}\"\n", tokenizer.decode(&token_ids));
 
-    // --- Demo 2: Vector Similarity Search (RAG) ---
+    // Demo 2: Cosine Similarity Vector Search
     println!("2️⃣ Semantic Vector Search (Cosine Similarity):");
-    // Dimensions represent simplified semantic axes: [systems_speed, cooking, ai_ml]
     let query_vec = [0.90_f32, 0.05, 0.85];
     let docs = [
         ("Rust Borrow Checker & SIMD Guide", [0.95_f32, 0.02, 0.70]),
         ("Homemade Lasagna Recipe", [0.05_f32, 0.98, 0.01]),
         ("Candle Pure-Rust LLM Inference", [0.88_f32, 0.01, 0.96]),
     ];
-
     for (title, emb) in &docs {
-        let score = cosine_similarity(&query_vec, emb);
-        println!("   Score {score:>6.3} -> {title}");
+        println!(
+            "   Score {:>6.3} -> {title}",
+            cosine_similarity(&query_vec, emb)
+        );
     }
 
-    // --- Demo 3: Neural Network Training ---
-    println!("\n3️⃣ Training a Neural Perceptron (Learning Logical AND):");
+    // Demo 3: Softmax Next-Token Probabilities
+    let next_token_candidates = ["rust", "python", "banana"];
+    let raw_logits = [3.2_f32, 1.8, -1.5];
+    let probs = softmax(&raw_logits);
+    println!("\n3️⃣ LLM Next-Token Softmax Probabilities:");
+    for (word, prob) in next_token_candidates.iter().zip(probs.iter()) {
+        println!("   Token '{word:<6}' -> {:>5.1}%", prob * 100.0);
+    }
+
+    // Demo 4: Neural Perceptron Training
+    println!("\n4️⃣ Training a Neural Perceptron (Learning Logical AND):");
     let and_dataset = [
         ([0.0, 0.0], 0.0),
         ([0.0, 1.0], 0.0),
         ([1.0, 0.0], 0.0),
         ([1.0, 1.0], 1.0),
     ];
-
     let mut neuron = Perceptron::new();
     neuron.train(&and_dataset, 0.5, 400);
 
@@ -174,8 +188,8 @@ fn main() {
         let prob = neuron.predict_prob(inputs);
         let class = i32::from(prob >= 0.5);
         println!(
-            "   Input {:?} -> Prob: {:.3} | Predicted: {} (Expected: {})",
-            inputs, prob, class, expected as i32
+            "   Input {inputs:?} -> Prob: {prob:.3} | Predicted: {class} (Expected: {})",
+            expected as i32
         );
     }
 }
@@ -185,9 +199,11 @@ mod tests {
     use super::*;
 
     #[test]
-    fn identical_vectors_have_unit_cosine_similarity() {
-        let v = [1.0, 2.0, 3.0];
-        assert!((cosine_similarity(&v, &v) - 1.0).abs() < 1e-6);
+    fn softmax_sums_to_one() {
+        let probs = softmax(&[2.0, 1.0, 0.1]);
+        let sum: f32 = probs.iter().sum();
+        assert!((sum - 1.0).abs() < 1e-6);
+        assert!(probs[0] > probs[1] && probs[1] > probs[2]);
     }
 
     #[test]

@@ -82,7 +82,11 @@ mod tests {
             })
             .collect();
 
-        let successes = handles.into_iter().filter(|h| h.join().unwrap()).count();
+        let successes = handles
+            .into_iter()
+            .map(|h| h.join().unwrap())
+            .filter(|&booked| booked)
+            .count();
         assert_eq!(successes, 3);
         assert!(venue.lock().unwrap().available_seats.is_empty());
     }

@@ -8,19 +8,25 @@
 [![CI](https://img.shields.io/github/actions/workflow/status/fikrethn/Rust-Programming-Language/ci.yml?branch=main&style=for-the-badge&label=CI%20Tests)](https://github.com/fikrethn/Rust-Programming-Language/actions)
 [![Level](https://img.shields.io/badge/Level-Zero%20to%20Advanced-ffb347?style=for-the-badge)](#%EF%B8%8F-learning-roadmap--modules)
 [![AI Ready](https://img.shields.io/badge/Focus-Systems%20%26%20AI-8957e5?style=for-the-badge)](#-why-rust-in-artificial-intelligence-ai--ml)
-[![Runnable](https://img.shields.io/badge/Code-100%25%20Runnable%20%26%20Tested-2ea043?style=for-the-badge)](#%EF%B8%8F-how-to-use-this-repository)
+[![Runnable](https://img.shields.io/badge/Code-38%20Runnable%20Programs%20%26%20Tests-2ea043?style=for-the-badge)](#%EF%B8%8F-how-to-use-this-repository)
 [![License: MIT](https://img.shields.io/badge/License-MIT-0969da?style=for-the-badge)](./LICENSE)
 
-**A clean, visual, step-by-step guide to learning Rust from absolute scratch — even if you have never written a single line of code before.**
+**A clean, visual, step-by-step textbook & hands-on lab for learning Rust from absolute scratch — even if you have never written a single line of code before.**
 
+[📖 Beginner Symbol Glossary](./GLOSSARY.md) •
 [🦀 What is Rust?](#-what-is-rust) •
 [🤖 Why Rust in AI?](#-why-rust-in-artificial-intelligence-ai--ml) •
 [🛠️ Installation](#%EF%B8%8F-how-to-install-rust) •
-[🗺️ Modules Roadmap](#%EF%B8%8F-learning-roadmap--modules) •
-[▶️ Run Examples](#%EF%B8%8F-how-to-use-this-repository) •
+[🗺️ Modules & 25+ Real Apps](#%EF%B8%8F-learning-roadmap--modules) •
 [⚡ Cheat Sheet](#-quick-cheat-sheet)
 
 </div>
+
+---
+
+> [!IMPORTANT]
+> **🆕 Brand-New to Programming?**  
+> Don't worry about unfamiliar symbols like `::`, `->`, `&mut`, or `?`! Keep our **[📖 Plain-English Glossary & Rust Symbol Decoder (`GLOSSARY.md`)](./GLOSSARY.md)** open in a tab — it translates every single punctuation mark and computer science word into everyday language, and every module below starts with a **zero-code real-life analogy**, **Python/JS/C++ comparisons**, and **step-by-step solved exercises**.
 
 ---
 
@@ -203,52 +209,58 @@ flowchart LR
     S1 --> S2 --> S3 --> S4
 ```
 
-### 📂 Module Directory
+### 📂 Module Directory (13 Chapters + 25 Real-World Mini-Apps)
 
-| # | Folder | Level | What You Will Learn | Code Included |
+Every module includes a **350+ line visual guide** (everyday analogies, line-by-line symbol breakdowns, Python/JS/C++ comparisons, common compiler errors, and expandable exercise solutions), a core **`src/main.rs`** walkthrough, and **real-world `examples/` mini-programs**:
+
+| # | Folder | Level | What You Will Learn | Core Tour & Real-World Hands-On Apps |
 | :-: | :--- | :---: | :--- | :--- |
-| **00** | [**`00-getting-started`**](./00-getting-started/) | 🟢 Beginner | How code works, compiling vs interpreting, `fn main()`, `println!`, Cargo basics | [`src/main.rs`](./00-getting-started/src/main.rs) |
-| **01** | [**`01-variables-and-data-types`**](./01-variables-and-data-types/) | 🟢 Beginner | `let` vs `let mut`, `const`, shadowing, integers, floats, booleans, `char`, tuples, arrays | [`src/main.rs`](./01-variables-and-data-types/src/main.rs) |
-| **02** | [**`02-control-flow-and-functions`**](./02-control-flow-and-functions/) | 🟢 Beginner | Functions, parameters, expression returns, `if/else`, `loop`, `while`, `for` ranges | [`src/main.rs`](./02-control-flow-and-functions/src/main.rs) |
-| **03** | [**`03-ownership-and-memory`**](./03-ownership-and-memory/) | 🟢 Beginner+ | Stack vs Heap, Ownership rules, Move vs Clone, Borrowing (`&` / `&mut`), Slices | [`src/main.rs`](./03-ownership-and-memory/src/main.rs) |
-| **04** | [**`04-structs-and-enums`**](./04-structs-and-enums/) | 🟡 Intermediate | `struct`, `impl` methods, `enum` variants, `Option<T>` (no `null`!), exhaustive `match` | [`src/main.rs`](./04-structs-and-enums/src/main.rs) |
-| **05** | [**`05-collections-and-strings`**](./05-collections-and-strings/) | 🟡 Intermediate | Dynamic `Vec<T>`, UTF-8 `String` vs `&str`, key-value `HashMap<K, V>` | [`src/main.rs`](./05-collections-and-strings/src/main.rs) |
-| **06** | [**`06-error-handling`**](./06-error-handling/) | 🟡 Intermediate | `panic!` vs `Result<T, E>`, `unwrap_or`, `?` error propagation, custom error enums | [`src/main.rs`](./06-error-handling/src/main.rs) |
-| **07** | [**`07-generics-and-traits`**](./07-generics-and-traits/) | 🟡 Intermediate | Generic types `<T>`, shared behavior with `trait`, trait bounds, lifetimes `'a` | [`src/main.rs`](./07-generics-and-traits/src/main.rs) |
-| **08** | [**`08-iterators-and-closures`**](./08-iterators-and-closures/) | 🟠 Advanced | Closures `\|x\|`, `.iter()`, `.map()`, `.filter()`, `.fold()`, zero-cost abstractions | [`src/main.rs`](./08-iterators-and-closures/src/main.rs) |
-| **09** | [**`09-modules-cargo-and-testing`**](./09-modules-cargo-and-testing/) | 🟠 Advanced | `mod`, `pub`, `use`, splitting files, doc comments, unit tests with `#[test]` | [`src/lib.rs`](./09-modules-cargo-and-testing/src/lib.rs), [`src/main.rs`](./09-modules-cargo-and-testing/src/main.rs) |
-| **10** | [**`10-smart-pointers-and-concurrency`**](./10-smart-pointers-and-concurrency/) | 🟠 Advanced | `Box<T>`, `Arc<T>`, `Mutex<T>`, OS threads (`thread::spawn`), `mpsc` channels | [`src/main.rs`](./10-smart-pointers-and-concurrency/src/main.rs) |
-| **11** | [**`11-rust-for-ai-and-ml`**](./11-rust-for-ai-and-ml/) | 🟣 AI Focus | Build a Mini Tokenizer, Cosine Similarity Vector Search & Trainable Perceptron in pure Rust | [`src/main.rs`](./11-rust-for-ai-and-ml/src/main.rs) |
-| **12** | [**`12-capstone-mini-project`**](./12-capstone-mini-project/) | 🟣 Capstone | Full mini-application: Smart Study & Task Tracker combining structs, enums, traits & tests | [`src/main.rs`](./12-capstone-mini-project/src/main.rs) |
+| **📖** | [**`GLOSSARY.md`**](./GLOSSARY.md) | 🟢 Zero-Code | Plain-English dictionary of every Rust symbol (`::`, `->`, `&mut`, `?`) & CS term | Reference Guide |
+| **00** | [**`00-getting-started`**](./00-getting-started/) | 🟢 Beginner | Compiling vs interpreting, `fn main()`, `println!`, formatting, Cargo basics | [`main.rs`](./00-getting-started/src/main.rs) • [`business_card.rs`](./00-getting-started/examples/business_card.rs) • [`execution_steps.rs`](./00-getting-started/examples/execution_steps.rs) |
+| **01** | [**`01-variables-and-data-types`**](./01-variables-and-data-types/) | 🟢 Beginner | `let` vs `let mut`, `const`, shadowing, bit sizes, `as` casting, tuples & arrays | [`main.rs`](./01-variables-and-data-types/src/main.rs) • [`coffee_shop_bill.rs`](./01-variables-and-data-types/examples/coffee_shop_bill.rs) • [`character_stats_sheet.rs`](./01-variables-and-data-types/examples/character_stats_sheet.rs) |
+| **02** | [**`02-control-flow-and-functions`**](./02-control-flow-and-functions/) | 🟢 Beginner | Statements vs expressions, `if/else`, `loop`, `while`, `for` ranges & loop labels | [`main.rs`](./02-control-flow-and-functions/src/main.rs) • [`atm_machine_simulator.rs`](./02-control-flow-and-functions/examples/atm_machine_simulator.rs) • [`grade_and_bmi_calculator.rs`](./02-control-flow-and-functions/examples/grade_and_bmi_calculator.rs) |
+| **03** | [**`03-ownership-and-memory`**](./03-ownership-and-memory/) | 🟢 Beginner+ | Stack vs Heap, Ownership rules, Move vs Clone, Borrowing (`&` / `&mut`), Slices | [`main.rs`](./03-ownership-and-memory/src/main.rs) • [`library_book_checkout.rs`](./03-ownership-and-memory/examples/library_book_checkout.rs) • [`log_parser_slices.rs`](./03-ownership-and-memory/examples/log_parser_slices.rs) |
+| **04** | [**`04-structs-and-enums`**](./04-structs-and-enums/) | 🟡 Intermediate | `struct`, `impl` methods, data-carrying `enum`s, `Option<T>` (no `null`!), `match` | [`main.rs`](./04-structs-and-enums/src/main.rs) • [`ecommerce_order_lifecycle.rs`](./04-structs-and-enums/examples/ecommerce_order_lifecycle.rs) • [`vending_machine.rs`](./04-structs-and-enums/examples/vending_machine.rs) |
+| **05** | [**`05-collections-and-strings`**](./05-collections-and-strings/) | 🟡 Intermediate | Dynamic `Vec<T>`, UTF-8 `String` vs `&str` byte safety, `HashMap<K, V>` | [`main.rs`](./05-collections-and-strings/src/main.rs) • [`shopping_cart_and_inventory.rs`](./05-collections-and-strings/examples/shopping_cart_and_inventory.rs) • [`student_gradebook.rs`](./05-collections-and-strings/examples/student_gradebook.rs) |
+| **06** | [**`06-error-handling`**](./06-error-handling/) | 🟡 Intermediate | `panic!` vs `Result<T, E>`, `?` propagation, custom error enums & `From` | [`main.rs`](./06-error-handling/src/main.rs) • [`bank_transfer_validator.rs`](./06-error-handling/examples/bank_transfer_validator.rs) • [`user_registration_parser.rs`](./06-error-handling/examples/user_registration_parser.rs) |
+| **07** | [**`07-generics-and-traits`**](./07-generics-and-traits/) | 🟡 Intermediate | Generics `<T>`, `trait` contracts, `Box<dyn Trait>`, lifetimes `'a` demystified | [`main.rs`](./07-generics-and-traits/src/main.rs) • [`payment_gateway_plugins.rs`](./07-generics-and-traits/examples/payment_gateway_plugins.rs) • [`generic_stats_tracker.rs`](./07-generics-and-traits/examples/generic_stats_tracker.rs) |
+| **08** | [**`08-iterators-and-closures`**](./08-iterators-and-closures/) | 🟠 Advanced | Closures `\|x\|`, `.iter()`, `.filter_map()`, `.zip()`, `.fold()`, zero-cost loops | [`main.rs`](./08-iterators-and-closures/src/main.rs) • [`ecommerce_product_filter.rs`](./08-iterators-and-closures/examples/ecommerce_product_filter.rs) • [`server_log_analytics.rs`](./08-iterators-and-closures/examples/server_log_analytics.rs) |
+| **09** | [**`09-modules-cargo-and-testing`**](./09-modules-cargo-and-testing/) | 🟠 Advanced | `lib.rs` vs `main.rs`, `mod`, `pub`, privacy encapsulation, `#[test]` & doc-tests | [`lib.rs`](./09-modules-cargo-and-testing/src/lib.rs) • [`main.rs`](./09-modules-cargo-and-testing/src/main.rs) • [`password_strength_auditor.rs`](./09-modules-cargo-and-testing/examples/password_strength_auditor.rs) • [`blog_post_analyzer.rs`](./09-modules-cargo-and-testing/examples/blog_post_analyzer.rs) |
+| **10** | [**`10-smart-pointers-and-concurrency`**](./10-smart-pointers-and-concurrency/) | 🟠 Advanced | `Box<T>`, `Rc<T>`, `Arc<Mutex<T>>`, `mpsc` channels & zero-clone `thread::scope` | [`main.rs`](./10-smart-pointers-and-concurrency/src/main.rs) • [`parallel_word_counter.rs`](./10-smart-pointers-and-concurrency/examples/parallel_word_counter.rs) • [`live_ticket_booking.rs`](./10-smart-pointers-and-concurrency/examples/live_ticket_booking.rs) |
+| **11** | [**`11-rust-for-ai-and-ml`**](./11-rust-for-ai-and-ml/) | 🟣 AI Focus | Pure-Rust Tokenizer, Softmax, Cosine Vector Search, Perceptron, RAG & Regression | [`main.rs`](./11-rust-for-ai-and-ml/src/main.rs) • [`mini_rag_search_engine.rs`](./11-rust-for-ai-and-ml/examples/mini_rag_search_engine.rs) • [`linear_regression_house_prices.rs`](./11-rust-for-ai-and-ml/examples/linear_regression_house_prices.rs) |
+| **12** | [**`12-capstone-mini-project`**](./12-capstone-mini-project/) | 🟣 Capstone | 2 Complete CLI Apps: Smart Study Tracker + Exact-Cent Personal Budget Analyzer | [`main.rs`](./12-capstone-mini-project/src/main.rs) • [`personal_expense_tracker.rs`](./12-capstone-mini-project/examples/personal_expense_tracker.rs) |
 
 ---
 
 ## ▶️ How to Use This Repository
 
 ### 📖 Way 1: Browse Directly in Your Browser (Zero Setup)
-Click any folder above! Every module contains:
-1. A richly illustrated **`README.md`** explaining concepts from scratch using everyday analogies, diagrams, and tables.
-2. Clean, heavily commented **`.rs` source code** showing each concept in action.
-3. Mini **practice challenges** at the bottom of each guide.
+1. Skim [**`GLOSSARY.md`**](./GLOSSARY.md) first if you are brand-new to coding.
+2. Open any numbered folder (`00` through `12`) to read its illustrated `README.md`, inspect the `.rs` files, and try the collapsible `<details>` practice exercises!
 
-### 💻 Way 2: Clone & Run Locally
- This repository is configured as a **Cargo Workspace**, meaning you can run any lesson with a single command:
+### 💻 Way 2: Clone & Run Any Module or Real-World Example Locally
+This repository is a single **Cargo Workspace** with zero external dependencies — everything compiles out of the box in seconds:
 
 ```bash
 # 1. Clone the repository
 git clone https://github.com/fikrethn/Rust-Programming-Language.git
 cd Rust-Programming-Language
 
-# 2. Enter any module folder and run its interactive examples
-cd 00-getting-started
-cargo run
-
-# Or run any module directly from the root directory:
+# 2. Run any module's main interactive walkthrough:
+cargo run -p getting-started
 cargo run -p ownership-and-memory
 cargo run -p rust-for-ai-and-ml
 
-# 3. Run all automated tests across the entire repository:
-cargo test --workspace
+# 3. Run any module's real-world hands-on `--example` mini-apps:
+cargo run -p variables-and-data-types --example coffee_shop_bill
+cargo run -p control-flow-and-functions --example atm_machine_simulator
+cargo run -p error-handling --example bank_transfer_validator
+cargo run -p smart-pointers-and-concurrency --example live_ticket_booking
+cargo run -p rust-for-ai-and-ml --example mini_rag_search_engine
+cargo run -p capstone-mini-project --example personal_expense_tracker
+
+# 4. Run all 70+ unit & documentation tests across the entire workspace:
+cargo test --workspace --all-targets && cargo test --workspace --doc
 ```
 
 ---

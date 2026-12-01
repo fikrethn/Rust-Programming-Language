@@ -2,80 +2,162 @@
 
 <div align="center">
 
-[⬅️ Previous: 10 Smart Pointers & Concurrency](../10-smart-pointers-and-concurrency/README.md) • [🏠 Home](../README.md) • [➡️ Next: 12 Capstone Mini-Project](../12-capstone-mini-project/README.md)
+[⬅️ Previous: 10 Smart Pointers & Concurrency](../10-smart-pointers-and-concurrency/README.md) • [🏠 Home](../README.md) • [📖 Symbol Glossary](../GLOSSARY.md) • [➡️ Next: 12 Capstone Mini-Project](../12-capstone-mini-project/README.md)
 
-![Focus: AI & ML](https://img.shields.io/badge/Focus-AI%20%26%20ML%20Engineering-8957e5?style=flat-square)
+![Focus: AI & ML](https://img.shields.io/badge/Focus-AI%20%26%20ML%20From%20Scratch-8957e5?style=flat-square)
 ![Zero Dependencies](https://img.shields.io/badge/Dependencies-Zero%20(Pure%20Rust!)-2ea043?style=flat-square)
+![Runnable](https://img.shields.io/badge/Runnable-3%20AI%20Programs-f74c00?style=flat-square)
 
 </div>
 
 ---
 
-## 🚀 Why AI Infrastructure Loves Rust
+## ☕ Zero-Code Everyday Analogy: How AI Actually Thinks (In 3 Plain Steps!)
 
-Every modern AI system — from ChatGPT-style LLMs to RAG search engines — executes three ultra-intensive operations millions of times per second:
+Never studied Machine Learning before? Strip away the buzzwords and **every modern AI app** (ChatGPT, Claude, Gemini, AI Search) is just **3 simple steps** repeated billions of times per second:
+
+1. 🎟️ **Step 1 — Tokenization ("Words -> Ticket Numbers")**  
+   Computers cannot multiply the word `"coffee"` by `0.85`! So first, a **Tokenizer** looks up every word/piece in a dictionary and turns `"Hot coffee"` into numbers like `[42, 108]`.
+2. 🧭 **Step 2 — Vector Embeddings ("Numbers -> GPS Coordinates of Meaning")**  
+   Imagine a 3D map where North = *Tech*, East = *Food*, Up = *Sports*.
+   - `"Espresso"` lands near `[0.02, 0.96, 0.01]`
+   - `"Cappuccino"` lands right next to it at `[0.03, 0.94, 0.02]`!
+   - `"Rust Compiler"` lands far away at `[0.98, 0.01, 0.00]`.  
+   Measuring how close two arrows point (**Cosine Similarity**) is literally how **AI Vector Databases & RAG** search millions of documents by *meaning* instead of exact spelling!
+3. 🎛️ **Step 3 — Neural Weights & Gradient Descent ("Turning Mixing-Board Knobs")**  
+   A neural network is just a row of volume knobs (**weights** `w` and **bias** `b`). It makes a guess (`prediction = input * weight + bias`), measures how far off it was (**error / loss**), and nudges each knob slightly in the right direction (**Gradient Descent**) until its guesses become shockingly accurate!
 
 ```mermaid
 flowchart LR
-    T["1️⃣ Tokenization\nText -> Integer IDs\n(e.g. HF `tokenizers`)"] --> V["2️⃣ Vector Embeddings\nCosine Similarity Search\n(e.g. `Qdrant`, `LanceDB`)"]
-    V --> N["3️⃣ Neural Forward & Training\nWeights · Inputs + Bias\n(e.g. `Candle`, `Burn`)"]
-```
-
-Why do top AI teams write these layers in **Rust** instead of pure Python?
-- **No Garbage Collector pauses** during real-time token streaming
-- **Contiguous `Vec<f32>` memory layout** friendly to CPU caches & SIMD vectorization
-- **Thread-safe parallelism** across all CPU cores without GIL contention
-- **Single-binary deployment** to servers, browsers (Wasm), robots, and mobile devices
-
----
-
-## 🧪 What You Will Run & Inspect in [`src/main.rs`](./src/main.rs)
-
-To demystify AI completely, [`src/main.rs`](./src/main.rs) implements **all 3 pillars in pure, readable Rust** with **zero external libraries**:
-
-### 1️⃣ Pillar 1: A Mini LLM Vocabulary Tokenizer
-Neural networks cannot read raw letters — they read **integer token IDs**. Our `MiniTokenizer` builds a vocabulary (`HashMap<String, u32>`), encodes sentences into token IDs (`[2, 3, 4, 1]`), and decodes IDs right back to human text!
-
-### 2️⃣ Pillar 2: Cosine Similarity (How RAG & Vector Databases Think!)
-How does an AI search engine know *"Rust memory safety"* is closer to *"compiler borrow checker"* than to *"chocolate cake recipe"*? By representing meanings as **`f32` vectors** and computing the angle between them:
-
-$$\text{Cosine Similarity}(\mathbf{a}, \mathbf{b}) = \frac{\mathbf{a} \cdot \mathbf{b}}{\|\mathbf{a}\| \, \|\mathbf{b}\|}$$
-
-### 3️⃣ Pillar 3: A Trainable Neural Perceptron From Scratch
-We build a real single-neuron classifier with **weights**, **bias**, a smooth **Sigmoid activation** $\sigma(z) = \frac{1}{1 + e^{-z}}$, and **Gradient Descent** training! Watch the loss drop over 400 epochs until it learns the logical `AND` gate on its own.
-
----
-
-## 🌍 Ready for Production AI in Rust? Explore These Crates
-
-| Crate | Use Case |
-| :--- | :--- |
-| **[`candle`](https://github.com/huggingface/candle)** | Hugging Face's minimalist pure-Rust ML & LLM framework (Llama, Whisper, BERT) |
-| **[`burn`](https://github.com/tracel-ai/burn)** | Full deep-learning training & inference framework (WGPU, CUDA, Metal, NdArray) |
-| **[`ort`](https://github.com/pykeio/ort)** | Run exported PyTorch/ONNX models at native speed in Rust |
-| **[`tokenizers`](https://github.com/huggingface/tokenizers)** | Production BPE / WordPiece tokenizers used across the LLM industry |
-| **[`pyo3`](https://github.com/PyO3/pyo3)** | Expose your fast Rust AI code directly as an importable Python package! |
-
----
-
-## ▶️ Run the AI Showcase
-
-```bash
-cd 11-rust-for-ai-and-ml
-cargo run
+    Raw["💬 Human Text\n'Fast Rust AI'"] --> Tok["1️⃣ Tokenizer\n[12, 4, 89]"]
+    Tok --> Emb["2️⃣ Embedding Vectors\n[0.92, 0.04, 0.88]"]
+    Emb --> Net["3️⃣ Neural Layers / RAG Search\nWeights · Inputs + Bias"]
+    Net --> Out["✨ Prediction / Answer"]
 ```
 
 ---
 
-## 🧪 Mini Practice Challenges
+## 🌍 Python vs. C++ vs. Rust in Modern AI
 
-1. Change the training labels in [`src/main.rs`](./src/main.rs) from logical `AND` `[0, 0, 0, 1]` to logical `OR` `[0, 1, 1, 1]` and watch the neuron learn completely new weights automatically!
-2. Add a fourth document embedding to the vector search store and test your own query vector.
+*"Wait — everyone writes `import torch` in Python! Where does Rust fit in?"*
+
+| AI Layer | 🐍 Pure Python | ⚙️ C++ / CUDA | 🦀 **Rust's Exploding Role** |
+| :--- | :--- | :--- | :--- |
+| **Tokenizing 10 GB of LLM text** | 🐢 Minutes (GIL bottleneck) | Fast, segfault-prone | ⚡ **Seconds (`huggingface/tokenizers`)** |
+| **Loading 14 GB model weights** | ⚠️ `pickle` security risk! | Custom binary loaders | 🛡️ **Instant & safe (`huggingface/safetensors`)** |
+| **RAG Vector Search** | Slow loops | Complex memory bugs | ⚡ **Sub-millisecond (`Qdrant`, `LanceDB`)** |
+| **LLM Inference Servers** | GC pauses spike latency | Hard to maintain HTTP/async | 🚀 **Zero GC pauses (`Candle`, `Burn`, `vLLM`/Rust routers)** |
+| **Edge / Browser / Mobile AI** | Needs 3 GB Python runtime | Hard cross-compiling | 📦 **Single 5 MB binary or WebAssembly!** |
+
+> [!TIP]
+> **Python + Rust Are Teammates (`PyO3`):** You don't have to pick one! With the [`pyo3`](https://pyo3.rs) crate, AI engineers write 200 lines of blazing-fast Rust and import it inside Jupyter Notebooks (`import my_rust_engine`) with **zero friction**.
+
+---
+
+## 🔬 Line-by-Line Dissection of the Math & Rust Code
+
+### 1️⃣ Dot Product & Cosine Similarity (Explained Without Scary Jargon)
+
+Given two vectors `a = [1.0, 2.0]` and `b = [3.0, 4.0]`:
+- **Dot Product** multiplies matching pairs and adds them up: $(1.0 \times 3.0) + (2.0 \times 4.0) = 11.0$.
+- **Length (L2 Norm)** is Pythagoras's theorem: $\sqrt{x^2 + y^2}$.
+- **Cosine Similarity** divides the dot product by both lengths, always giving a score from **`-1.0` (opposite)** to **`1.0` (identical meaning!)**:
+
+```rust
+fn dot_product(a: &[f32], b: &[f32]) -> f32 {
+    a.iter()               // Walk through `a`
+        .zip(b.iter())     // Pair each `x` in `a` with matching `y` in `b`
+        .map(|(x, y)| x * y) // Multiply each pair
+        .sum()             // Add them all together!
+}
+```
+
+> [!NOTE]
+> Notice why we use **`f32`** (32-bit float) instead of `f64` in AI! Neural networks care far more about fitting **twice as many weights** into CPU cache / GPU VRAM than 15th-decimal-place astronomy precision!
+
+---
+
+### 2️⃣ How a Neuron Learns (`Perceptron` + Gradient Descent)
+
+Let's read the 4 lines inside `train()` that make a machine actually **learn from data**:
+
+```rust
+let pred = self.predict_prob(inputs);       // 1. Make a probability guess (0.0 to 1.0)
+let error = pred - target;                  // 2. Measure mistake (+ if too high, - if too low)
+
+self.weights[0] -= learning_rate * error * inputs[0]; // 3. Nudge knob #1 opposite the error!
+self.bias       -= learning_rate * error;             // 4. Nudge baseline bias knob!
+```
+
+- If `pred` was `0.80` when `target` was `0.00`, `error` is `+0.80` → subtracting `learning_rate * error` **turns the knob down** next time!
+- If `pred` was `0.20` when `target` was `1.00`, `error` is `-0.80` → subtracting a negative **turns the knob up** next time!
+
+---
+
+## 🛠️ 3 Runnable Pure-Rust AI Programs in This Folder
+
+Every single example below uses **zero external dependencies** so you can read every line of how AI works from first principles:
+
+| AI Program | Command | What You Build & Run |
+| :--- | :--- | :--- |
+| **Core AI Trio** | `cargo run -p rust-for-ai-and-ml` | Mini LLM Tokenizer + Cosine Vector Search + Neural `AND` Perceptron |
+| **🔎 Mini RAG Search Engine** | `cargo run -p rust-for-ai-and-ml --example mini_rag_search_engine` | Full Bag-of-Words vectorizer + Top-K semantic document retrieval for Q&A! |
+| **🏠 House Price Predictor** | `cargo run -p rust-for-ai-and-ml --example linear_regression_house_prices` | Multi-feature Linear Regression trained via Gradient Descent to price apartments! |
+
+---
+
+## 🧩 Practice Exercises (Try First, Then Peek!)
+
+### Exercise 1: ReLU Activation Function
+Modern deep networks (like Llama & GPT) often use **ReLU** (*Rectified Linear Unit*): if $x > 0$ return $x$, else return `0.0`. Write `fn relu(x: f32) -> f32` in one clean line!
+
+<details>
+<summary>💡 View Solution</summary>
+
+```rust
+fn relu(x: f32) -> f32 {
+    x.max(0.0)
+}
+```
+</details>
+
+### Exercise 2: Softmax Probability Distribution
+LLM token samplers turn raw scores (*logits*) `[2.0, 1.0, 0.1]` into probabilities that sum to `1.0` using **Softmax**: $p_i = \frac{e^{x_i - \max(x)}}{\sum_j e^{x_j - \max(x)}}$. Implement `fn softmax(logits: &[f32]) -> Vec<f32>`!
+
+<details>
+<summary>💡 View Solution</summary>
+
+```rust
+fn softmax(logits: &[f32]) -> Vec<f32> {
+    let max_logit = logits.iter().copied().fold(f32::NEG_INFINITY, f32::max);
+    let exps: Vec<f32> = logits.iter().map(|&x| (x - max_logit).exp()).collect();
+    let sum_exps: f32 = exps.iter().sum();
+    exps.into_iter().map(|e| e / sum_exps).collect()
+}
+```
+</details>
+
+### Exercise 3: Train the Neuron on Logical `OR`
+In [`src/main.rs`](./src/main.rs), swap the `AND` dataset `[0, 0, 0, 1]` for `OR` `[0.0, 1.0, 1.0, 1.0]` and verify `Perceptron::train` learns `OR` with the exact same code!
+
+<details>
+<summary>💡 View Solution</summary>
+
+```rust
+let or_dataset = [
+    ([0.0, 0.0], 0.0),
+    ([0.0, 1.0], 1.0),
+    ([1.0, 0.0], 1.0),
+    ([1.0, 1.0], 1.0),
+];
+// Calling `neuron.train(&or_dataset, 0.5, 400)` converges >95% confidence on all 4 rows!
+```
+</details>
 
 ---
 
 <div align="center">
 
-[⬅️ Previous: 10 Smart Pointers & Concurrency](../10-smart-pointers-and-concurrency/README.md) • [🏠 Home](../README.md) • [➡️ Next: 12 Capstone Mini-Project](../12-capstone-mini-project/README.md)
+[⬅️ Previous: 10 Smart Pointers & Concurrency](../10-smart-pointers-and-concurrency/README.md) • [🏠 Home](../README.md) • [📖 Symbol Glossary](../GLOSSARY.md) • [➡️ Next: 12 Capstone Mini-Project](../12-capstone-mini-project/README.md)
 
 </div>
